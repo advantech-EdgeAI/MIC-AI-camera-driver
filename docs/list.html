@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIC-AI Camera Driver Support List</title>
+  <meta name="description" content="Camera drivers for Advantech MIC-AI Jetson systems, by camera, board, and JetPack version.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <h1>MIC-AI Camera Driver Support List</h1>
+      <p class="subtitle">
+        Camera drivers for Advantech MIC-AI series, read live from
+        <a href="https://github.com/advantech-EdgeAI/MIC-AI-camera-driver/blob/main/internet_list.sh"><code>internet_list.sh</code></a>.
+      </p>
+    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">Dark mode</button>
+  </header>
+
+  <main class="container">
+    <section class="controls" aria-label="Filters">
+      <input type="search" id="search" placeholder="Search camera, board, package…" aria-label="Search">
+      <select id="f-vendor" data-key="vendor" aria-label="Vendor"></select>
+      <select id="f-platform" data-key="platform" aria-label="Platform"></select>
+      <select id="f-board" data-key="board" aria-label="Board"></select>
+      <select id="f-jetpack" data-key="jetpack" aria-label="JetPack"></select>
+      <select id="f-kernel" data-key="kernel" aria-label="Kernel"></select>
+      <button type="button" id="reset" class="btn-secondary">Reset</button>
+    </section>
+
+    <div class="toolbar">
+      <div class="view-switch" role="tablist">
+        <button type="button" role="tab" data-view="list" class="active">List</button>
+        <button type="button" role="tab" data-view="matrix">Matrix</button>
+      </div>
+      <span id="count" class="count"></span>
+    </div>
+
+    <div id="status" class="status">Loading driver list…</div>
+
+    <div id="list-view" class="table-wrap" hidden>
+      <table id="list-table">
+        <thead>
+          <tr>
+            <th data-sort="vendor">Vendor</th>
+            <th data-sort="camera">Camera</th>
+            <th data-sort="kernel">Kernel</th>
+            <th data-sort="platform">Platform</th>
+            <th data-sort="board">Board</th>
+            <th data-sort="jetpack">JetPack</th>
+            <th data-sort="file">Driver package</th>
+          </tr>
+        </thead>
+        <tbody id="list-body"></tbody>
+      </table>
+    </div>
+
+    <div id="matrix-view" class="table-wrap" hidden>
+      <table id="matrix-table" class="matrix"></table>
+      <p class="hint">Each cell lists the JetPack versions with a driver for that camera and board. Click a version to download.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    Questions or missing combinations? <a href="https://github.com/advantech-EdgeAI/MIC-AI-camera-driver/issues">Open an issue</a>.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
